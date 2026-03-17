@@ -1,30 +1,19 @@
+Transfered from private coursework repository @ Pitt
+
 Project 2: Synchronization
 ==========================
-
-To submit your project code, submit your GitHub Classroom repository to Gradescope. **Only the following files will be used for grading**:
-
-- `museumsim.c`
-- `p2-writeup.md` (the writeup in [GitHub Markdown](https://guides.github.com/features/mastering-markdown/))
-
-Don't forget to name your writeup `p2-writeup.md`.
-
-- Due date: Friday 3/22/2024 at 11:59 pm EST
-- Late due date: Sunday 3/24/2024 at 11:59 pm EST
-
----
-
 
 Project Overview
 ----------------
 
-Imagine that the **CS1550 museum** has been established to showcase old operating systems from all over the history of computing. Imagine also that several CS1550 students have volunteered to work as tour guides to answer the questions of the museum visitors and help them run the showcased operating systems.
+Imagine that the **CS museum** has been established to showcase old operating systems from all over the history of computing. Imagine also that several CS students have volunteered to work as tour guides to answer the questions of the museum visitors and help them run the showcased operating systems.
 
-The museum is hosted in a room that can hold up to 10 visitors and 1 tour guide at a time. To not overwhelm the volunteer tour guides, who already have lots of work to do in the CS1550 class, each volunteer guide is limited to supervising 10 visitors daily, and leaves afterwards. A visitor arrives, waits (if necessary) to tour the museum, tours the museum, and leaves. A tour guide arrives, waits (if necessary) to enter the museum, enters the museum, waits until allowed to leave, and leaves. 
+The museum is hosted in a room that can hold up to 10 visitors and 1 tour guide at a time. To not overwhelm the volunteer tour guides, who already have lots of work to do in the CS class, each volunteer guide is limited to supervising 10 visitors daily, and leaves afterwards. A visitor arrives, waits (if necessary) to tour the museum, tours the museum, and leaves. A tour guide arrives, waits (if necessary) to enter the museum, enters the museum, waits until allowed to leave, and leaves. 
 
 Synchronization
 ---------------
 
-The CS1550 museum involves multiple independently acting entities &ndash; namely, the visitors and the tour guides. We will use our thread synchronization skills to simulate the operation of the CS1550 museum. In particular, you will use mutex locks, condition variables, and (optionally) barriers to simulate the **safe museum tour problem**, whereby visitors and guides are modeled as threads that need to synchronize in such a way that all of the following constraints are met:
+The CS museum involves multiple independently acting entities &ndash; namely, the visitors and the tour guides. We will use our thread synchronization skills to simulate the operation of the CS museum. In particular, you will use mutex locks, condition variables, and (optionally) barriers to simulate the **safe museum tour problem**, whereby visitors and guides are modeled as threads that need to synchronize in such a way that all of the following constraints are met:
 
 - Before entering the museum, each visitor must wait until a guide enters.
 - Before entering the museum, each guide must wait until ten visitors arrive and the museum is empty.
@@ -120,7 +109,7 @@ void visitor(int id)
 
 The visitor thread will indicate that it has arrived at the museum as soon as it has started. The visitor thread must **wait** until there is a tour guide and nine other visitors so they can enter as a group.
 
-Unlike in a real museum, in the CS1550 museum, guides and visitors can enter the museum in any order as long as the constraints are maintained.
+Unlike in a real museum, in the CS museum, guides and visitors can enter the museum in any order as long as the constraints are maintained.
 
 Once the visitor thread has entered the museum, it should indicate it is touring by calling the `visitor_tours()` function mentioned below. Visitors inside the museum should tour the museum concurrently. Once a visitor thread is done touring, it should indicate that it is leaving by calling `visitor_leaves()`, and after that, it may do anything else necessary to leave. Visitors do not wait before leaving. Each visitor's departure should **not** depend on any other visitor leaving or on a tour guide leaving.
 
@@ -272,19 +261,6 @@ The test program runs these cases with randomized delays:
 
 The number of visitors is always ten times the number of guides; No threads will be left waiting outside forever.
 
-Setting up the sources 
-----------------------
-
-These instructions will help you clone the starter code for the project from your GitHub Classroom private repository into Thoth.
-1. Click on the GitHub Classroom link for the project on Canvas. After you link your GitHub username to the course and accept the assignment, a private repository with the name `cs1550-2244/cs1550-project2-GITHUB_USERNAME.git`, where `GITHUB_USERNAME` is your GitHub username that you have used when accepting the GitHub Classroom assignment, will be created for you.
-2. Log in to Thoth using your Pitt account. From a UNIX box, you can type: `ssh PITT_USERNAME@thoth.cs.pitt.edu`, assuming `PITT_USERNAME` is your Pitt ID. From Windows, you may use PuTTY or the PowerShell ssh client.
-3. Make sure that you are in a private directory (e.g., your `private` AFS folder or `/u/OSLab/PITT_USERNAME` on Thoth).
-4. [Generate and use personal access tokens](https://docs.github.com/en/github/authenticating-to-github/creating-a-personal-access-token) instead of passwords. By [integrating GitHub with VS Code](https://code.visualstudio.com/docs/sourcecontrol/github), you may be able to skip the need to generate and use an access token.
-5. From the server's command prompt, run the following command to download the starter code of the project:
-`git clone https://github.com/cs1550-2224/cs1550-project2-GITHUB_USERNAME.git` where `GITHUB_USERNAME` is your GitHub username.
-7. Change the directory into the project folder using `cd cs1550-project2-GITHUB_USERNAME/project2`.
-
-
 Debugging tips
 --------------
 
@@ -392,38 +368,3 @@ File Backups
 The `/u/OSLab/` partition is **not** part of AFS space. Thus, any files you modify under these folders are not backed up. If there is a catastrophic disk failure, all of your work will be irrecoverably lost. As such, it is our recommendation that you:
 
 **Commit and push all the files you change to your GitHub repository frequently!**
-
-**BE FOREWARNED:** Loss of work not backed up is not grounds for an extension.
-
-
-Submission and Writeup
-----------------------
-
-We will use an automatic grader for Project 2. It runs similar cases to the ones in `make test`. You can test your code on the autograder before the deadline. You get unlimited attempts until the deadline. You need to submit your GitHub repository to Gradescope. **You may not change the folder structure and file locations**.
-
-- Your repository should also contain a short report (200-300 words) in [GitHub Markdown](https://guides.github.com/features/mastering-markdown/) named `p2-writeup.md` at the root of the repository that answers the following question:
-__Indicate if your solution is deadlock-free and informally explain why.__
-
-
-Grading rubric
---------------
-
-The rubric items can be found on the project submission page on Gradescope. Non-compiling code gets **zero** points.
-
-|Item|Grade|
-|----|-----|
-|Test cases on the autograder|80%|
-|Comments and style|10%|
-|Report|10%|
-
-The following penalty points, among others, may be deducted using manual grading:
-
-|Item|Grade|
-|----|-----|
-|Use of sleep calls for synchronization|-25%|
-|Use of busy waiting or spinlocks|-25%|
-|Unprotected shared variable access|-20%|
-
-**If the autograder score is below 48 points (out of 80), a partial grade will be assigned using manual grading of your code. The maximum score that you can get in this manual grading is 48 points. Again, non-compiling code gets **zero** points.**
-
-Please note that the score that you get from the autograder is not your final score. We still do manual grading. We may discover bugs and mistakes that were not caught by the test scripts and take penalty points off. Please use the autograder (or the local test harness `make test`) only as a tool to get immediate feedback and discover bugs in your program. Please note that certain bugs (e.g., deadlocks) in your program may or may not manifest themselves when the test cases are run on your program. It may be the case that the same exact code fails in some tests then the same code passes the same tests when resubmitted. The fact that a test once fails should make you debug your code, not simply resubmit and hope that the situation that caused the bug won't happen the next time around.
